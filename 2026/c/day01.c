@@ -48,8 +48,8 @@ main(void)
   
   while (fgets(l, sizeof(l), f) != NULL) {
 	l[strcspn(l, "\n")] = '\0';
-	int s = seen(l, arr, ARR_LEN(arr));
-	if (s != -1) {
+	int s;
+	if ((s = seen(l, arr, ARR_LEN(arr))) != -1) {
 	  arr[s].v += 1;
 	  continue;
 	}
